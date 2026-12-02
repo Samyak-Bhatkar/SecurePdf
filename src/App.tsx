@@ -27,6 +27,7 @@ import { WatermarkTool } from './tools/WatermarkTool';
 import { CropPdfTool } from './tools/CropPdfTool';
 import { SignPdfTool } from './tools/SignPdfTool';
 import { ProtectPdfTool } from './tools/ProtectPdfTool';
+import { LinkedInCarouselTool } from './tools/linkedin-carousel/LinkedInCarouselTool';
 
 import { getStoredSettings, clearAllLocalData } from './utils/storage';
 
@@ -104,6 +105,8 @@ export default function App() {
     }
 
     switch (currentTool) {
+      case 'linkedin-carousel':
+        return <LinkedInCarouselTool />;
       case 'image-to-pdf':
         return <ImageToPdfTool />;
       case 'merge-pdf':
@@ -138,8 +141,10 @@ export default function App() {
     }
   };
 
+  const isStudioView = currentPage === 'tools' && currentTool === 'linkedin-carousel';
+
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50 text-gray-900 transition-colors duration-200 dark:bg-gray-950 dark:text-gray-100">
+    <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)] transition-colors duration-200">
       <Navbar
         currentTool={currentPage === 'tools' ? currentTool : null}
         onSelectTool={handleSelectTool}
@@ -152,11 +157,12 @@ export default function App() {
         onToggleDarkMode={handleToggleDarkMode}
       />
 
-      <main className="flex-1 pb-16">
+      <main className={isStudioView ? 'flex-1 flex flex-col min-h-0' : 'flex-1 pb-16'}>
         {renderToolContent()}
       </main>
 
       <Footer
+        compact={isStudioView}
         onSelectTool={handleSelectTool}
         onOpenPrivacy={() => {
           setCurrentPage('privacy');

@@ -1,4 +1,5 @@
 export type ToolId =
+  | 'linkedin-carousel'
   | 'image-to-pdf'
   | 'merge-pdf'
   | 'split-pdf'

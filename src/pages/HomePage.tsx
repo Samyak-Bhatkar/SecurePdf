@@ -20,12 +20,22 @@ import {
   Trash2,
   ArrowRight,
   ExternalLink,
+  LayoutTemplate,
 } from 'lucide-react';
 import type { ToolDef, ToolId, ToolCategory, RecentProject } from '../types';
 import { getRecentProjects, deleteRecentProject } from '../utils/storage';
 import { formatBytes } from '../utils/imageEngine';
 
 export const TOOLS: ToolDef[] = [
+  {
+    id: 'linkedin-carousel',
+    name: 'LinkedIn Carousel',
+    category: 'edit',
+    description: 'All-in-one carousel studio: mix PDFs and images, organize, crop, paste screenshots, and export.',
+    badge: 'Studio',
+    iconColor: '#E5322D',
+    bgColor: 'bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400',
+  },
   {
     id: 'image-to-pdf',
     name: 'Image to PDF',
@@ -168,6 +178,8 @@ export const HomePage: React.FC<{
 
   const getToolIcon = (id: ToolId) => {
     switch (id) {
+      case 'linkedin-carousel':
+        return <LayoutTemplate className="h-6 w-6" />;
       case 'image-to-pdf':
         return <FileImage className="h-6 w-6" />;
       case 'merge-pdf':
@@ -196,55 +208,53 @@ export const HomePage: React.FC<{
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-        <div className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50/80 px-4 py-1.5 text-xs font-bold text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300 mb-4">
-          <ShieldCheck className="h-4 w-4" />
-          <span>100% In-Browser Privacy • Zero Server Uploads</span>
+        <div className="inline-flex items-center gap-2 font-mono-label text-[#047857] dark:text-emerald-400 mb-4">
+          <ShieldCheck className="h-3.5 w-3.5" />
+          <span>[ 100% IN-BROWSER PRIVACY · ZERO SERVER UPLOADS ]</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-gray-900 dark:text-white leading-tight">
+        <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[var(--ink)] leading-[1.02]">
           Every tool you need to work with PDFs{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 via-rose-500 to-red-600">
-            100% Privately.
-          </span>
+          <span className="text-[var(--accent)]">100% Privately.</span>
         </h1>
 
-        <p className="mt-4 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-4 text-sm sm:text-base text-[var(--ink-muted)] max-w-2xl mx-auto leading-relaxed">
           Convert, merge, split, compress, organize, watermark, and sign PDF documents directly in your browser. Your files never leave your device.
         </p>
 
         {/* Search Bar */}
         <div className="mt-8 relative max-w-lg mx-auto">
-          <Search className="absolute left-4 top-3.5 h-5 w-5 text-gray-400" />
+          <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-[var(--ink-muted)]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search all 12 PDF tools (e.g., Image to PDF, Merge, Compress...)"
-            className="w-full rounded-2xl border border-gray-200 bg-white py-3.5 pl-12 pr-4 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-red-500 focus:outline-none focus:ring-4 focus:ring-red-500/10 dark:border-gray-800 dark:bg-gray-900 dark:text-white"
+            placeholder="Search all 13 PDF tools (e.g., LinkedIn Carousel, Merge, Compress...)"
+            className="w-full rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--surface)] py-3 pl-10 pr-14 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none transition"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3.5 top-3.5 text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              className="absolute right-3 top-3 font-mono-label text-[var(--ink-muted)] hover:text-[var(--ink)]"
             >
               Clear
             </button>
           )}
         </div>
 
-        {/* Category Pills */}
+        {/* Category Filter Bar */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-[4px] px-3.5 py-2 text-xs font-semibold uppercase tracking-wider transition ${
                 selectedCategory === cat.id
-                  ? 'bg-red-600 text-white shadow-md shadow-red-600/25'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-gray-900 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-800'
+                  ? 'bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)]'
+                  : 'bg-[var(--surface)] text-[var(--ink)] border border-[var(--ink-faint)] hover:border-[var(--ink)]'
               }`}
             >
               {cat.label}
@@ -255,13 +265,13 @@ export const HomePage: React.FC<{
 
       {/* Recent Projects Row if any exist */}
       {recentProjects.length > 0 && searchQuery === '' && selectedCategory === 'all' && (
-        <div className="mb-10 rounded-3xl border border-gray-200 bg-white/70 p-5 shadow-xs dark:border-gray-800 dark:bg-gray-900/60 backdrop-blur-sm">
-          <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-red-500" />
+        <div className="mb-10 rounded-[4px] border border-[var(--ink)] bg-[var(--surface)] p-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--ink-faint)]">
+            <h3 className="font-mono-label font-bold text-[var(--ink)] flex items-center gap-1.5">
+              <Clock className="h-3.5 w-3.5 text-[var(--accent)]" />
               <span>Recent Local Projects</span>
             </h3>
-            <span className="text-[11px] text-gray-400">Stored safely in local IndexedDB</span>
+            <span className="font-mono-label text-[var(--ink-muted)]">IndexedDB Local</span>
           </div>
 
           <div className="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
@@ -269,20 +279,20 @@ export const HomePage: React.FC<{
               <div
                 key={proj.id}
                 onClick={() => onSelectTool(proj.toolId)}
-                className="group flex items-center justify-between rounded-2xl border border-gray-100 bg-gray-50 p-3 hover:border-red-300 hover:bg-red-50/20 cursor-pointer transition dark:border-gray-800 dark:bg-gray-800/50"
+                className="group flex items-center justify-between rounded-[4px] border border-[var(--ink-faint)] bg-[var(--bg)] p-3 hover:border-[var(--ink)] cursor-pointer transition"
               >
                 <div className="min-w-0 pr-2">
-                  <p className="truncate text-xs font-bold text-gray-900 dark:text-white group-hover:text-red-600 transition">
+                  <p className="truncate text-xs font-bold text-[var(--ink)] group-hover:text-[var(--accent)] transition">
                     {proj.name}
                   </p>
-                  <p className="text-[10px] text-gray-400">
-                    {proj.itemCount} pages • {proj.fileSizeTotal ? formatBytes(proj.fileSizeTotal) : ''}
+                  <p className="font-mono text-[10px] text-[var(--ink-muted)] tabular-nums">
+                    {proj.itemCount} pages {proj.fileSizeTotal ? `· ${formatBytes(proj.fileSizeTotal)}` : ''}
                   </p>
                 </div>
                 <button
                   onClick={(e) => handleDeleteRecent(e, proj.id)}
                   title="Remove from history"
-                  className="rounded p-1 text-gray-400 hover:text-red-600 transition"
+                  className="rounded-[4px] p-1 text-[var(--ink-muted)] hover:text-[var(--accent)] transition"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -293,57 +303,57 @@ export const HomePage: React.FC<{
       )}
 
       {/* Tool Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
         {filteredTools.map((tool) => (
           <button
             key={tool.id}
             onClick={() => onSelectTool(tool.id)}
-            className="group relative flex flex-col text-left rounded-3xl border border-gray-200/90 bg-white p-6 shadow-sm hover:shadow-xl hover:border-red-300 hover:-translate-y-1 transition-all duration-200 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-red-900 focus:outline-none focus:ring-4 focus:ring-red-500/10"
+            className="group relative flex flex-col text-left rounded-[4px] border border-[var(--ink-faint)] bg-[var(--surface)] p-5 hover:border-[var(--ink)] hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            {/* Top row with icon and badge */}
+            {/* Top row with icon and mono badge */}
             <div className="flex items-start justify-between">
               <div
-                className={`flex h-14 w-14 items-center justify-center rounded-2xl ${tool.bgColor} transition-transform group-hover:scale-110 shadow-xs`}
+                className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--ink-faint)] bg-[var(--bg)] text-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--bg)] group-hover:border-[var(--ink)] transition-colors"
               >
                 {getToolIcon(tool.id)}
               </div>
 
               {tool.badge && (
-                <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-[10px] font-bold text-red-700 dark:bg-red-950/70 dark:text-red-400">
+                <span className="font-mono-label text-[var(--accent)] font-bold">
                   {tool.badge}
                 </span>
               )}
             </div>
 
             {/* Title & Description */}
-            <h3 className="mt-5 text-base sm:text-lg font-bold text-gray-900 dark:text-white group-hover:text-red-600 transition-colors">
+            <h3 className="mt-5 font-display text-lg font-extrabold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
               {tool.name}
             </h3>
-            <p className="mt-1 text-xs sm:text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+            <p className="mt-1.5 text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
               {tool.description}
             </p>
 
             {/* Bottom action indicator */}
-            <div className="mt-6 flex items-center text-xs font-bold text-red-600 group-hover:translate-x-1 transition-transform">
+            <div className="mt-auto pt-5 flex items-center font-mono-label font-bold text-[var(--ink)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all">
               <span>Open tool</span>
-              <ArrowRight className="ml-1 h-3.5 w-3.5" />
+              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
             </div>
           </button>
         ))}
       </div>
 
       {/* Privacy Banner Highlight */}
-      <div className="mt-16 rounded-3xl border border-emerald-200/70 bg-gradient-to-r from-emerald-50/70 to-teal-50/50 p-6 sm:p-8 dark:border-emerald-900/40 dark:from-emerald-950/20 dark:to-teal-950/10">
+      <div className="mt-14 rounded-[4px] border-[1.5px] border-[var(--ink)] bg-[var(--surface)] p-6 sm:p-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-md shadow-emerald-600/20">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#059669] bg-[#e7f6f2] text-[#047857] dark:bg-emerald-950/50 dark:text-emerald-300">
+              <ShieldCheck className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-emerald-950 dark:text-emerald-200">
+              <h3 className="font-display text-lg font-extrabold text-[var(--ink)]">
                 Guaranteed Complete Privacy
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-300/80 max-w-xl leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[var(--ink-muted)] max-w-xl leading-relaxed">
                 Most PDF converters secretly upload your personal tax forms, invoices, contracts, and IDs to remote cloud servers. PrivatePDF executes 100% inside your local browser memory.
               </p>
             </div>
@@ -351,10 +361,10 @@ export const HomePage: React.FC<{
 
           <button
             onClick={onOpenPrivacy}
-            className="shrink-0 flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-xs sm:text-sm font-bold text-emerald-900 shadow-sm hover:bg-emerald-50 transition border border-emerald-200 dark:bg-emerald-900/40 dark:text-emerald-200 dark:border-emerald-800"
+            className="shrink-0 inline-flex items-center gap-2 rounded-[4px] border border-[var(--ink)] bg-[var(--ink)] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--bg)] hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white transition"
           >
             <span>Learn How It Works</span>
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
