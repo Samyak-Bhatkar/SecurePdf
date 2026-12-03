@@ -35,6 +35,7 @@ interface SortableThumbProps {
   orientation: 'vertical' | 'horizontal';
   onSelect: (id: string) => void;
   onDuplicate: (id: string) => void;
+  onRotate: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
@@ -45,6 +46,7 @@ const SortableThumbItem: React.FC<SortableThumbProps> = ({
   orientation,
   onSelect,
   onDuplicate,
+  onRotate,
   onDelete,
 }) => {
   const {
@@ -155,10 +157,10 @@ const SortableThumbItem: React.FC<SortableThumbProps> = ({
 
         <button
           type="button"
-          disabled
-          title="Rotate page (Phase 2)"
-          aria-label={`Rotate page ${index + 1} (Phase 2)`}
-          className="inline-flex min-h-[36px] lg:min-h-[28px] flex-1 items-center justify-center rounded-[4px] text-[var(--ink-muted)] opacity-30 cursor-not-allowed"
+          onClick={() => onRotate(page.id)}
+          title={`Rotate page ${index + 1} 90° right`}
+          aria-label={`Rotate page ${index + 1} 90° right`}
+          className="inline-flex min-h-[36px] lg:min-h-[28px] flex-1 items-center justify-center rounded-[4px] text-[var(--ink-muted)] hover:bg-[var(--ink-faint)] hover:text-[var(--ink)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           <RotateCw className="h-3.5 w-3.5" />
         </button>
@@ -184,6 +186,7 @@ interface ThumbnailRailProps {
   onSelectPage: (id: string) => void;
   onReorder: (fromIndex: number, toIndex: number) => void;
   onDuplicatePage: (id: string) => void;
+  onRotatePage: (id: string) => void;
   onDeletePage: (id: string) => void;
   onInsertBlankAfter: () => void;
   onAddImagesAfter: () => void;
@@ -197,6 +200,7 @@ export const ThumbnailRail: React.FC<ThumbnailRailProps> = ({
   onSelectPage,
   onReorder,
   onDuplicatePage,
+  onRotatePage,
   onDeletePage,
   onInsertBlankAfter,
   onAddImagesAfter,
@@ -285,6 +289,7 @@ export const ThumbnailRail: React.FC<ThumbnailRailProps> = ({
                     orientation="horizontal"
                     onSelect={onSelectPage}
                     onDuplicate={onDuplicatePage}
+                    onRotate={onRotatePage}
                     onDelete={onDeletePage}
                   />
                 ))}
@@ -359,6 +364,7 @@ export const ThumbnailRail: React.FC<ThumbnailRailProps> = ({
                     orientation="vertical"
                     onSelect={onSelectPage}
                     onDuplicate={onDuplicatePage}
+                    onRotate={onRotatePage}
                     onDelete={onDeletePage}
                   />
                 ))}

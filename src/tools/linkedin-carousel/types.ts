@@ -11,6 +11,22 @@ export interface NormalizedCrop {
   left: number;
 }
 
+export interface PixelCropRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface OrientationSourceSnapshot {
+  sourceType: CarouselPageSource;
+  naturalWidth: number;
+  naturalHeight: number;
+  previewUrl?: string;
+  thumbnailUrl?: string;
+  backgroundColor: string;
+}
+
 export interface CarouselOverlayObject {
   id: string;
   kind: 'image' | 'patch';
@@ -37,12 +53,14 @@ export interface CarouselPage {
   thumbnailUrl?: string;
   previewUrl?: string;
   backgroundColor: string;
-  // Phase 2 non-destructive transform metadata (defaulted in Phase 1)
+  // Phase 2 transform metadata
   rotation: CarouselRotation;
   crop?: NormalizedCrop;
   orientationOverride: OrientationOverride;
   orientationFillColor?: string;
-  // Phase 3 overlays (defaulted empty in Phase 1)
+  detectedEdgeColor?: string;
+  orientationSource?: OrientationSourceSnapshot;
+  // Phase 3 overlays (defaulted empty in Phase 1-2)
   overlays: CarouselOverlayObject[];
 }
 

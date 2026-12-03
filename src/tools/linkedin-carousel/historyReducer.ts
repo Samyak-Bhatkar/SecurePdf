@@ -12,6 +12,8 @@ export const DEFAULT_BLANK_HEIGHT = 1350;
 export type CarouselAction =
   | { type: 'SELECT_PAGE'; pageId: string | null }
   | { type: 'INSERT_PAGES'; pages: CarouselPage[]; index: number; selectFirstInserted?: boolean }
+  | { type: 'UPDATE_PAGE'; pageId: string; updatedPage: CarouselPage }
+  | { type: 'CACHE_EDGE_COLOR'; pageId: string; edgeColor: string }
   | { type: 'REORDER_PAGES'; fromIndex: number; toIndex: number }
   | { type: 'DELETE_PAGE'; pageId: string }
   | { type: 'DUPLICATE_PAGE'; pageId: string; newId: string }
@@ -183,6 +185,34 @@ export function carouselHistoryReducer(
         pages: nextPages,
         selectedPageId: nextSelected,
       });
+    }
+
+    case 'UPDATE_PAGE': {
+      const idx = pages.findIndex((p) => p.id === action.pageId);
+      if (idx === -1) return state;
+      const nextPages = pages.map((p) =>
+        p.id === action.pageId ? action.updatedPage : p
+      );
+      return commitSnapshot(state, {
+        pages: nextPages,
+        selectedPageId,
+      });
+    }
+
+    case 'CACHE_EDGE_COLOR': {
+      const idx = pages.findIndex((p) => p.id === action.pageId);
+      if (idx === -1) return state;
+      if (pages[idx].detectedEdgeColor === action.edgeColor) return state;
+      const nextPages = pages.map((p) =>
+        p.id === action.pageId ? { ...p, detectedEdgeColor: action.edgeColor } : p
+      );
+      return {
+        ...state,
+        present: {
+          ...state.present,
+          pages: nextPages,
+        },
+      };
     }
 
     case 'REORDER_PAGES': {
